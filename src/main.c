@@ -1,5 +1,5 @@
 /*
- * RRDMP: 32 MiB ROM window or 16 MiB main RAM window to crd0.
+ * RRDMP: 32 MiB ROM window or 16 MiB main RAM window to crd0/CASIO.
  * Original devkitSH4 GCC + original libdataplus (hardware-tested toolchain).
  *
  * Based on the read source address and \\crd0\\ file syscalls demonstrated by
@@ -33,14 +33,14 @@ typedef void (*rom_void_function)(void);
 #define ROM_SPU2DSP1_STOP_BEEP  ((rom_void_function)0x80061A4Eu)
 
 static const char * const paths16[] = {
-    "\\\\crd0\\RAM16A.BIN", "\\\\crd0\\RAM16B.BIN", "\\\\crd0\\RAM16C.BIN"
+    "\\\\crd0\\CASIO\\RAM16A.BIN", "\\\\crd0\\CASIO\\RAM16B.BIN", "\\\\crd0\\CASIO\\RAM16C.BIN"
 };
 static const char * const paths32[] = {
-    "\\\\crd0\\ROM32A.BIN", "\\\\crd0\\ROM32B.BIN", "\\\\crd0\\ROM32C.BIN"
+    "\\\\crd0\\CASIO\\ROM32A.BIN", "\\\\crd0\\CASIO\\ROM32B.BIN", "\\\\crd0\\CASIO\\ROM32C.BIN"
 };
 static const char digits[] = "0123456789ABCDEF";
 static const char * const test_paths[] = {
-    "\\\\crd0\\SDTSTA.TXT", "\\\\crd0\\SDTSTB.TXT", "\\\\crd0\\SDTSTC.TXT"
+    "\\\\crd0\\CASIO\\SDTSTA.TXT", "\\\\crd0\\CASIO\\SDTSTB.TXT", "\\\\crd0\\CASIO\\SDTSTC.TXT"
 };
 static const uint8_t test_bytes[16] = {
     'E','X','W','O','R','D','-','S','D','-','T','E','S','T','0','1'
@@ -60,34 +60,34 @@ struct mapped_region {
 };
 
 static const char * const dsp0_program_paths[] = {
-    "\\\\crd0\\D0PRA.BIN", "\\\\crd0\\D0PRB.BIN", "\\\\crd0\\D0PRC.BIN"
+    "\\\\crd0\\CASIO\\D0PRA.BIN", "\\\\crd0\\CASIO\\D0PRB.BIN", "\\\\crd0\\CASIO\\D0PRC.BIN"
 };
 static const char * const dsp0_data_paths[] = {
-    "\\\\crd0\\D0DTA.BIN", "\\\\crd0\\D0DTB.BIN", "\\\\crd0\\D0DTC.BIN"
+    "\\\\crd0\\CASIO\\D0DTA.BIN", "\\\\crd0\\CASIO\\D0DTB.BIN", "\\\\crd0\\CASIO\\D0DTC.BIN"
 };
 static const char * const dsp0_aux_paths[] = {
-    "\\\\crd0\\D0AUXA.BIN", "\\\\crd0\\D0AUXB.BIN", "\\\\crd0\\D0AUXC.BIN"
+    "\\\\crd0\\CASIO\\D0AUXA.BIN", "\\\\crd0\\CASIO\\D0AUXB.BIN", "\\\\crd0\\CASIO\\D0AUXC.BIN"
 };
 static const char * const dsp0_register_paths[] = {
-    "\\\\crd0\\D0REGA.BIN", "\\\\crd0\\D0REGB.BIN", "\\\\crd0\\D0REGC.BIN"
+    "\\\\crd0\\CASIO\\D0REGA.BIN", "\\\\crd0\\CASIO\\D0REGB.BIN", "\\\\crd0\\CASIO\\D0REGC.BIN"
 };
 static const char * const dsp1_program_paths[] = {
-    "\\\\crd0\\D1PRA.BIN", "\\\\crd0\\D1PRB.BIN", "\\\\crd0\\D1PRC.BIN"
+    "\\\\crd0\\CASIO\\D1PRA.BIN", "\\\\crd0\\CASIO\\D1PRB.BIN", "\\\\crd0\\CASIO\\D1PRC.BIN"
 };
 static const char * const dsp1_data_paths[] = {
-    "\\\\crd0\\D1DTA.BIN", "\\\\crd0\\D1DTB.BIN", "\\\\crd0\\D1DTC.BIN"
+    "\\\\crd0\\CASIO\\D1DTA.BIN", "\\\\crd0\\CASIO\\D1DTB.BIN", "\\\\crd0\\CASIO\\D1DTC.BIN"
 };
 static const char * const dsp1_aux_paths[] = {
-    "\\\\crd0\\D1AUXA.BIN", "\\\\crd0\\D1AUXB.BIN", "\\\\crd0\\D1AUXC.BIN"
+    "\\\\crd0\\CASIO\\D1AUXA.BIN", "\\\\crd0\\CASIO\\D1AUXB.BIN", "\\\\crd0\\CASIO\\D1AUXC.BIN"
 };
 static const char * const dsp1_register_paths[] = {
-    "\\\\crd0\\D1REGA.BIN", "\\\\crd0\\D1REGB.BIN", "\\\\crd0\\D1REGC.BIN"
+    "\\\\crd0\\CASIO\\D1REGA.BIN", "\\\\crd0\\CASIO\\D1REGB.BIN", "\\\\crd0\\CASIO\\D1REGC.BIN"
 };
 static const char * const dsp_mailbox_paths[] = {
-    "\\\\crd0\\S2MBXA.BIN", "\\\\crd0\\S2MBXB.BIN", "\\\\crd0\\S2MBXC.BIN"
+    "\\\\crd0\\CASIO\\S2MBXA.BIN", "\\\\crd0\\CASIO\\S2MBXB.BIN", "\\\\crd0\\CASIO\\S2MBXC.BIN"
 };
 static const char * const spu2_register_report_paths[] = {
-    "\\\\crd0\\SPU2RGA.TXT", "\\\\crd0\\SPU2RGB.TXT", "\\\\crd0\\SPU2RGC.TXT"
+    "\\\\crd0\\CASIO\\SPU2RGA.TXT", "\\\\crd0\\CASIO\\SPU2RGB.TXT", "\\\\crd0\\CASIO\\SPU2RGC.TXT"
 };
 
 /* The raw 4 KiB D0REG file below contains this shared SPU2 control page.
@@ -480,7 +480,7 @@ static int dump_to_sd(uint32_t base_address, uint32_t size,
     fd = sys_open(outname, FILE_WR);
     if (fd < 0) {
         screen("FILE CREATED BUT OPEN FAILED", "An empty output may remain.",
-               "Check CRD0 after exit.", "BACK OR POWER: EXIT");
+               "Check CRD0/CASIO after exit.", "BACK OR POWER: EXIT");
         return -4;
     }
 
@@ -527,7 +527,7 @@ static int dump_to_sd(uint32_t base_address, uint32_t size,
     if (failure) {
         hex8(cur, completed);
         screen("STOPPED / PARTIAL FILE REMAINS", "Copied bytes in hex:",
-               cur, "CHECK CRD0 BEFORE RESTART.");
+               cur, "CHECK CRD0/CASIO BEFORE RESTART.");
         return -(10 + failure);
     }
 
@@ -611,15 +611,15 @@ int main(void)
         if (step != 0) {
             choice = step;
             if (choice == 1) {
-                screen("SD FILE WRITE/READBACK TEST", "WRITES 16 BYTES TO CRD0",
+                screen("SD FILE WRITE/READBACK TEST", "WRITES 16 BYTES TO CRD0/CASIO",
                        "ENTER: CONFIRM TEST", "BACK: CANCEL");
             } else if (choice == 2) {
-                screen("CONFIRM SPU2/DSP SNAPSHOT", "CALLS ROM DSP INITIALIZER", "REPORT + 9 WINDOWS TO CRD0", "ENTER: WRITE / BACK: CANCEL");
+                screen("CONFIRM SPU2/DSP SNAPSHOT", "CALLS ROM DSP INITIALIZER", "REPORT + 9 WINDOWS TO CRD0/CASIO", "ENTER: WRITE / BACK: CANCEL");
             } else if (choice == 3) {
                 screen("CONFIRM BEEP-LIVE SNAPSHOT", "STARTS ROM DSP BEEP FIRST", "READS WHILE BEEP IS ACTIVE", "ENTER: START / BACK: CANCEL");
             } else if (choice == 16)
                 screen("CONFIRM RAM16 (16 MiB)", "8C000000 - 8CFFFFFF",
-                       "ENTER: WRITE NEW FILE TO CRD0",
+                       "ENTER: WRITE TO CRD0/CASIO",
                        "BACK: CANCEL");
             else
                 screen("CONFIRM ROM32 (32 MiB)", "80000000 - 81FFFFFF",
